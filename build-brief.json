@@ -1,0 +1,48 @@
+{
+  "industry_slug": "florist",
+  "client_slug": "flower-street-atx",
+  "client_name": "Flower Street ATX",
+  "city": "Austin",
+  "state": "TX",
+  "phone": "",
+  "social_brief": {
+    "instagram_url": "https://www.instagram.com/flowerstreetatx/",
+    "facebook_url": "",
+    "yelp_url": "",
+    "logo_url": null,
+    "brand_color_hint": "sage green, blush, cream",
+    "tagline_hint": "",
+    "review_snippets": [],
+    "star_rating": "5",
+    "review_count": "430+",
+    "social_fallback": false
+  },
+  "research_brief": {
+    "services_list": [
+      "Wedding Florals",
+      "Mobile Flower Bar",
+      "Custom Bouquets",
+      "Event Florals"
+    ],
+    "trust_signals": [
+      "Austin & Central Texas",
+      "Designed with Intention",
+      "Events & Weddings",
+      "By Appointment"
+    ],
+    "tagline": "Blooms that belong to the moment.",
+    "hero_subtext": "Seasonal bouquets, mobile flower bars, and full wedding florals — each arrangement grown from intention and finished by hand.",
+    "hero_statement_text": "Blooms that belong to the moment.",
+    "about_paragraph": "Flower Street ATX was born from a belief that flowers are more than decoration — they mark the moments that matter. We're a boutique floral studio operating in and around Austin, Texas, focused on bringing seasonal, thoughtfully composed arrangements to events and everyday life.",
+    "address_state": "TX",
+    "research_fallback": false,
+    "notes": "Instagram-first business (@flowerstreetatx, 430+ followers). No prior website. Mobile flower bar is signature service. Weddings + events + custom bouquets. Mid-to-premium price point."
+  },
+  "build_meta": {
+    "built_by": "Turnkey Web / Claude Code",
+    "built_at": "2026-05-15",
+    "version": "1.0.0",
+    "template": "florist-v1",
+    "status": "deployed"
+  }
+}

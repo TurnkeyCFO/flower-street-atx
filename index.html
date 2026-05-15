@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flower Street ATX — Austin's Floral Studio</title>
+  <meta name="description" content="Flower Street ATX crafts seasonal bouquets, mobile flower bars, and wedding florals in Austin, Texas. Book your event or order a custom arrangement today." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Flower Street ATX — Austin's Floral Studio" />
+  <meta property="og:description" content="Seasonal bouquets, mobile flower bars, and wedding florals — rooted in Austin, grown with intention." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Florist",
+    "name": "Flower Street ATX",
+    "description": "Austin-based floral studio specializing in seasonal bouquets, mobile flower bars, and wedding florals.",
+    "url": "https://turnkeycfo.github.io/flower-street-atx/",
+    "telephone": "",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Austin",
+      "addressRegion": "TX",
+      "addressCountry": "US"
+    },
+    "areaServed": "Austin, TX and Central Texas",
+    "sameAs": ["https://www.instagram.com/flowerstreetatx/"],
+    "openingHours": "By appointment",
+    "priceRange": "$$"
+  }
+  </script>
+
+  <style>
+    /* ── Tokens ─────────────────────────────────────────── */
+    :root {
+      --sage:      #7A9E7E;
+      --sage-deep: #556B57;
+      --blush:     #D4A5A5;
+      --cream:     #FAF7F2;
+      --ivory:     #F2EDE5;
+      --charcoal:  #2C2C2C;
+      --mid:       #6B6B6B;
+      --light:     #A0A0A0;
+      --white:     #FFFFFF;
+
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'Jost', system-ui, sans-serif;
+
+      --nav-h: 64px;
+      --radius: 2px;
+      --max-w: 1080px;
+      --section-pad: clamp(4rem, 8vw, 7rem);
+    }
+
+    /* ── Reset ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    img  { display: block; max-width: 100%; height: auto; }
+    a    { color: inherit; text-decoration: none; }
+    ul   { list-style: none; }
+
+    body {
+      font-family: var(--sans);
+      font-weight: 300;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--charcoal);
+      background: var(--cream);
+    }
+
+    /* ── Typography ─────────────────────────────────────── */
+    .serif    { font-family: var(--serif); }
+    .eyebrow  {
+      font-family: var(--sans);
+      font-weight: 400;
+      font-size: 0.6875rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sage-deep);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--serif);
+      font-weight: 300;
+      line-height: 1.15;
+    }
+
+    /* ── Layout helpers ─────────────────────────────────── */
+    .wrapper {
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 5vw, 3rem);
+    }
+
+    section { padding-block: var(--section-pad); }
+
+    /* ── Buttons ─────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      padding: 0.75rem 2rem;
+      font-family: var(--sans);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      border-radius: var(--radius);
+      transition: all 0.22s ease;
+    }
+    .btn-sage {
+      background: var(--sage);
+      color: var(--white);
+    }
+    .btn-sage:hover { background: var(--sage-deep); }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid currentColor;
+      color: var(--charcoal);
+    }
+    .btn-outline:hover {
+      background: var(--charcoal);
+      color: var(--white);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.6);
+      color: var(--white);
+    }
+    .btn-outline-light:hover {
+      background: var(--white);
+      color: var(--charcoal);
+    }
+
+    /* ── Navigation ─────────────────────────────────────── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      background: rgba(250, 247, 242, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(122, 158, 126, 0.18);
+      transition: box-shadow 0.2s;
+    }
+
+    #nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--charcoal);
+    }
+    .nav-logo span { color: var(--sage); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+    }
+
+    .nav-links a {
+      font-size: 0.6875rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--mid);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--sage-deep); }
+
+    .nav-cta {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .nav-cta { display: inline-flex; }
+    }
+
+    /* Hamburger (mobile) */
+    .nav-hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      background: none;
+      border: none;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--charcoal);
+      transition: all 0.2s;
+    }
+
+    @media (min-width: 768px) {
+      .nav-hamburger { display: none; }
+    }
+
+    @media (max-width: 767px) {
+      .nav-links { display: none; }
+      .nav-cta   { display: none; }
+    }
+
+    /* ── Mobile drawer ──────────────────────────────────── */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      inset: var(--nav-h) 0 0 0;
+      z-index: 99;
+      background: var(--cream);
+      padding: 2rem 1.5rem;
+      flex-direction: column;
+      gap: 1.5rem;
+      border-top: 1px solid rgba(122, 158, 126, 0.2);
+    }
+    #mobile-menu.open { display: flex; }
+    #mobile-menu a {
+      font-size: 1.5rem;
+      font-family: var(--serif);
+      color: var(--charcoal);
+      padding-block: 0.5rem;
+      border-bottom: 1px solid var(--ivory);
+    }
+    #mobile-menu .btn { width: 100%; justify-content: center; margin-top: 1rem; }
+
+    /* ── Hero ────────────────────────────────────────────── */
+    #hero {
+      min-height: 100dvh;
+      padding-top: calc(var(--nav-h) + 2rem);
+      padding-bottom: var(--section-pad);
+      display: grid;
+      grid-template-rows: 1fr auto;
+      align-items: center;
+      background: var(--ivory);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-accent {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 55% 45% at 80% 30%, rgba(212, 165, 165, 0.18) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 50% at 15% 70%, rgba(122, 158, 126, 0.13) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      padding-block: 3rem;
+    }
+
+    .hero-eyebrow {
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-headline {
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 300;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+      color: var(--charcoal);
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--sage);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      font-weight: 300;
+      color: var(--mid);
+      max-width: 38ch;
+      margin-inline: auto;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--light);
+      font-size: 0.625rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      animation: float 2.5s ease-in-out infinite;
+    }
+    .hero-scroll-hint svg { width: 20px; opacity: 0.4; }
+
+    @keyframes float {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ── Trust bar ──────────────────────────────────────── */
+    #trust {
+      background: var(--sage);
+      padding-block: 2.25rem;
+    }
+
+    .trust-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: clamp(1.5rem, 4vw, 4rem);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--white);
+    }
+
+    .trust-item svg {
+      width: 20px;
+      height: 20px;
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+
+    .trust-label {
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    /* ── Services ───────────────────────────────────────── */
+    #services {
+      background: var(--cream);
+    }
+
+    .section-header {
+      max-width: 52ch;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .section-header h2 {
+      font-size: clamp(2.25rem, 4vw, 3.5rem);
+      margin-top: 0.75rem;
+      color: var(--charcoal);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 1.5px;
+      background: rgba(122, 158, 126, 0.15);
+    }
+
+    .service-card {
+      background: var(--cream);
+      padding: clamp(2rem, 4vw, 3rem);
+      transition: background 0.22s;
+    }
+    .service-card:hover { background: var(--ivory); }
+
+    .service-num {
+      font-family: var(--serif);
+      font-size: 0.875rem;
+      color: var(--blush);
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+
+    .service-title {
+      font-family: var(--serif);
+      font-size: 1.625rem;
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+      color: var(--charcoal);
+    }
+
+    .service-desc {
+      font-size: 0.9375rem;
+      color: var(--mid);
+      line-height: 1.75;
+    }
+
+    .service-detail {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(122, 158, 126, 0.2);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--sage-deep);
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+
+    /* ── Flower Bar feature ─────────────────────────────── */
+    #flowerbar {
+      background: var(--charcoal);
+      color: var(--white);
+    }
+
+    .flowerbar-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 6vw, 5rem);
+      align-items: center;
+    }
+
+    @media (max-width: 680px) {
+      .flowerbar-inner { grid-template-columns: 1fr; }
+    }
+
+    .flowerbar-visual {
+      position: relative;
+      aspect-ratio: 4/5;
+      background: rgba(122, 158, 126, 0.12);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flowerbar-visual-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .flowerbar-visual svg {
+      width: 64px;
+      height: 64px;
+      opacity: 0.35;
+      color: var(--sage);
+    }
+
+    .flowerbar-visual-label {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .flowerbar-content h2 {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      color: var(--white);
+      margin-top: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .flowerbar-content p {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9375rem;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    .flowerbar-features {
+      margin: 1.75rem 0 2.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+
+    .flowerbar-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .flowerbar-feature-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sage);
+      flex-shrink: 0;
+      margin-top: 0.5rem;
+    }
+
+    .flowerbar-feature span {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.6;
+    }
+
+    /* ── About ──────────────────────────────────────────── */
+    #about {
+      background: var(--ivory);
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2.5rem, 7vw, 6rem);
+      align-items: center;
+    }
+
+    @media (max-width: 680px) {
+      .about-inner {
+        grid-template-columns: 1fr;
+      }
+      .about-visual { order: -1; }
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-photo-frame {
+      aspect-ratio: 3/4;
+      background: rgba(122, 158, 126, 0.1);
+      border-radius: var(--radius);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-photo-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .about-photo-inner svg {
+      width: 56px;
+      height: 56px;
+      color: var(--sage);
+      opacity: 0.4;
+    }
+
+    .about-photo-inner p {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--mid);
+      font-size: 0.9375rem;
+    }
+
+    .about-tag {
+      position: absolute;
+      bottom: 1.5rem;
+      right: -1.5rem;
+      background: var(--sage);
+      color: var(--white);
+      padding: 1rem 1.25rem;
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-style: italic;
+      line-height: 1.4;
+      max-width: 200px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    }
+
+    @media (max-width: 680px) {
+      .about-tag { right: 0; }
+    }
+
+    .about-text h2 {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      margin-top: 0.75rem;
+      margin-bottom: 1.5rem;
+      color: var(--charcoal);
+    }
+
+    .about-text p {
+      font-size: 0.9375rem;
+      color: var(--mid);
+      line-height: 1.85;
+      margin-bottom: 1rem;
+    }
+
+    .about-text p:last-of-type { margin-bottom: 2rem; }
+
+    /* ── Testimonials ───────────────────────────────────── */
+    #testimonials {
+      background: var(--cream);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 1.5rem;
+      margin-top: clamp(2rem, 4vw, 3.5rem);
+    }
+
+    .testimonial {
+      padding: 2rem 2rem 1.75rem;
+      border: 1px solid rgba(122, 158, 126, 0.2);
+      border-radius: var(--radius);
+      background: var(--ivory);
+    }
+
+    .testimonial-stars {
+      color: var(--sage);
+      font-size: 0.875rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-quote {
+      font-family: var(--serif);
+      font-size: 1.1875rem;
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--charcoal);
+      margin-bottom: 1.25rem;
+    }
+
+    .testimonial-author {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sage-deep);
+      font-weight: 400;
+    }
+
+    /* ── Booking CTA ────────────────────────────────────── */
+    #book {
+      background: var(--sage-deep);
+      text-align: center;
+    }
+
+    .book-content h2 {
+      font-size: clamp(2.25rem, 5vw, 4rem);
+      color: var(--white);
+      margin-top: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .book-content p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 44ch;
+      margin-inline: auto;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .book-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .book-note {
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── Instagram strip ────────────────────────────────── */
+    #instagram {
+      background: var(--ivory);
+      padding-block: clamp(3rem, 6vw, 5rem);
+    }
+
+    .instagram-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .instagram-header h3 {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      margin-top: 0.5rem;
+    }
+
+    .instagram-header a {
+      color: var(--sage-deep);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .instagram-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 560px) {
+      .instagram-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .instagram-tile {
+      aspect-ratio: 1;
+      background: rgba(122, 158, 126, 0.1);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.875rem;
+      color: var(--light);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .instagram-tile::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(122,158,126,0.08) 0%,
+        rgba(212,165,165,0.08) 50%,
+        rgba(122,158,126,0.05) 100%
+      );
+    }
+
+    /* ── Footer ─────────────────────────────────────────── */
+    #footer {
+      background: var(--charcoal);
+      color: var(--white);
+      padding-block: clamp(3rem, 6vw, 5rem);
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: clamp(2rem, 5vw, 4rem);
+    }
+
+    @media (max-width: 640px) {
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+
+    .footer-brand h3 {
+      font-family: var(--serif);
+      font-size: 1.375rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+      color: var(--white);
+    }
+
+    .footer-brand h3 span { color: var(--sage); }
+
+    .footer-brand p {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.75;
+      max-width: 30ch;
+    }
+
+    .footer-brand .footer-social {
+      margin-top: 1.5rem;
+    }
+
+    .footer-social a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sage);
+      transition: color 0.2s;
+    }
+    .footer-social a:hover { color: var(--white); }
+
+    .footer-col h4 {
+      font-size: 0.6875rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 1.25rem;
+      font-weight: 400;
+    }
+
+    .footer-col ul { display: flex; flex-direction: column; gap: 0.625rem; }
+
+    .footer-col li a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.6);
+      transition: color 0.2s;
+    }
+    .footer-col li a:hover { color: var(--white); }
+
+    .footer-bottom {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ── Sticky mobile CTA ──────────────────────────────── */
+    #sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 90;
+      background: var(--sage);
+      color: var(--white);
+      text-align: center;
+      padding: 0.875rem 1.25rem;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      box-shadow: 0 -4px 24px rgba(0,0,0,0.12);
+    }
+
+    @media (max-width: 639px) {
+      #sticky-cta { display: flex; align-items: center; justify-content: center; gap: 0.75rem; }
+    }
+
+    /* ── Motion preference ──────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    /* ── Divider leaf ───────────────────────────────────── */
+    .leaf-divider {
+      text-align: center;
+      padding-block: 0.5rem;
+      color: var(--sage);
+      font-size: 1.25rem;
+      opacity: 0.4;
+      letter-spacing: 0.4em;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── Navigation ──────────────────────────────────────── -->
+  <nav id="nav" role="navigation" aria-label="Main navigation">
+    <div class="wrapper nav-inner">
+      <a class="nav-logo" href="#hero" aria-label="Flower Street ATX home">
+        Flower Street <span>ATX</span>
+      </a>
+
+      <div class="nav-links" role="list">
+        <a href="#services" role="listitem">Services</a>
+        <a href="#flowerbar" role="listitem">Flower Bar</a>
+        <a href="#about" role="listitem">About</a>
+        <a href="#book" role="listitem">Book</a>
+      </div>
+
+      <a href="#book" class="btn btn-sage nav-cta">Book Now</a>
+
+      <button class="nav-hamburger" aria-label="Open menu" id="hamburger" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── Mobile Menu ──────────────────────────────────────── -->
+  <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation">
+    <a href="#services" onclick="closeMenu()">Services</a>
+    <a href="#flowerbar" onclick="closeMenu()">Flower Bar</a>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#testimonials" onclick="closeMenu()">Reviews</a>
+    <a href="#book" class="btn btn-sage" onclick="closeMenu()">Book an Event</a>
+  </div>
+
+  <!-- ── Hero ────────────────────────────────────────────── -->
+  <section id="hero" aria-labelledby="hero-headline">
+    <div class="hero-bg-accent" aria-hidden="true"></div>
+    <div class="wrapper hero-content">
+      <p class="eyebrow hero-eyebrow">Austin, Texas · Floral Studio</p>
+      <h1 class="hero-headline" id="hero-headline">
+        Blooms that<br /><em>belong to the moment.</em>
+      </h1>
+      <p class="hero-sub">
+        Seasonal bouquets, mobile flower bars, and full wedding florals — each arrangement
+        grown from intention and finished by hand.
+      </p>
+      <div class="hero-actions">
+        <a href="#book" class="btn btn-sage">Book Your Event</a>
+        <a href="#services" class="btn btn-outline">See Services</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+      </svg>
+      Scroll
+    </div>
+  </section>
+
+  <!-- ── Trust bar ────────────────────────────────────────── -->
+  <div id="trust" aria-label="Trust signals">
+    <div class="wrapper trust-grid">
+
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+        </svg>
+        <span class="trust-label">Austin & Central Texas</span>
+      </div>
+
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+        </svg>
+        <span class="trust-label">Designed with Intention</span>
+      </div>
+
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span class="trust-label">Events & Weddings</span>
+      </div>
+
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+        </svg>
+        <span class="trust-label">By Appointment</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Services ─────────────────────────────────────────── -->
+  <section id="services" aria-labelledby="services-heading">
+    <div class="wrapper">
+      <div class="section-header">
+        <p class="eyebrow">What We Offer</p>
+        <h2 id="services-heading">Arrangements for every occasion.</h2>
+      </div>
+
+      <div class="services-grid">
+
+        <article class="service-card">
+          <span class="service-num">01</span>
+          <h3 class="service-title">Wedding Florals</h3>
+          <p class="service-desc">
+            Full-service wedding floral design from ceremony to reception. Bridal bouquets, altar arrangements,
+            centerpieces, and every detail in between — each piece composed around your palette and vision.
+          </p>
+          <p class="service-detail">Consultation · Full Design · Day-of Setup</p>
+        </article>
+
+        <article class="service-card">
+          <span class="service-num">02</span>
+          <h3 class="service-title">Mobile Flower Bar</h3>
+          <p class="service-desc">
+            Bring a live floral experience to your party, shower, or corporate event. Guests choose blooms
+            and wrap their own bouquet under your florals artist's guidance — memorable and completely interactive.
+          </p>
+          <p class="service-detail">Baby Showers · Bridal Events · Corporate</p>
+        </article>
+
+        <article class="service-card">
+          <span class="service-num">03</span>
+          <h3 class="service-title">Custom Bouquets</h3>
+          <p class="service-desc">
+            Seasonal, hand-tied arrangements built to order. Whether it's a gift, a gathering, or just
+            because — each bouquet is composed fresh with blooms chosen for the week's best availability.
+          </p>
+          <p class="service-detail">Pickup & Delivery Available</p>
+        </article>
+
+        <article class="service-card">
+          <span class="service-num">04</span>
+          <h3 class="service-title">Event Florals</h3>
+          <p class="service-desc">
+            From birthday celebrations to milestone dinners, full event floral styling available for
+            intimate gatherings and larger productions alike. Tables, entryways, backdrops, and more.
+          </p>
+          <p class="service-detail">Styling · Installation · Breakdown</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Flower Bar Feature ────────────────────────────────── -->
+  <section id="flowerbar" aria-labelledby="flowerbar-heading">
+    <div class="wrapper">
+      <div class="flowerbar-inner">
+
+        <!-- Visual placeholder -->
+        <div class="flowerbar-visual" aria-hidden="true">
+          <div class="flowerbar-visual-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/>
+            </svg>
+            <p class="flowerbar-visual-label">Your photo here — @flowerstreetatx</p>
+          </div>
+        </div>
+
+        <div class="flowerbar-content">
+          <p class="eyebrow" style="color:var(--sage)">The Signature Experience</p>
+          <h2 id="flowerbar-heading">The Flower Bar comes to you.</h2>
+          <p>
+            Our mobile flower bar is Austin's most talked-about event upgrade. A curated selection
+            of fresh blooms arrives at your venue — styled, fragrant, and ready to be wrapped.
+          </p>
+          <p>
+            Your guests become the designers. Each leaves with a hand-wrapped bouquet and
+            a memory they'll keep far longer than any party favor.
+          </p>
+
+          <ul class="flowerbar-features" aria-label="Flower bar features">
+            <li class="flowerbar-feature">
+              <div class="flowerbar-feature-dot" aria-hidden="true"></div>
+              <span>Available for parties of 10 to 200+ guests</span>
+            </li>
+            <li class="flowerbar-feature">
+              <div class="flowerbar-feature-dot" aria-hidden="true"></div>
+              <span>Bridal showers, baby showers, birthday celebrations</span>
+            </li>
+            <li class="flowerbar-feature">
+              <div class="flowerbar-feature-dot" aria-hidden="true"></div>
+              <span>Corporate events and team appreciation</span>
+            </li>
+            <li class="flowerbar-feature">
+              <div class="flowerbar-feature-dot" aria-hidden="true"></div>
+              <span>Wrapped-and-ready or guided wrapping experience</span>
+            </li>
+            <li class="flowerbar-feature">
+              <div class="flowerbar-feature-dot" aria-hidden="true"></div>
+              <span>Seasonal blooms, locally sourced when available</span>
+            </li>
+          </ul>
+
+          <a href="#book" class="btn btn-outline-light">Book the Flower Bar</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About ─────────────────────────────────────────────── -->
+  <section id="about" aria-labelledby="about-heading">
+    <div class="wrapper">
+      <div class="about-inner">
+
+        <div class="about-text">
+          <p class="eyebrow">Our Story</p>
+          <h2 id="about-heading">Rooted in Austin. Grown with care.</h2>
+          <p>
+            Flower Street ATX was born from a belief that flowers are more than decoration —
+            they mark the moments that matter. We're a boutique floral studio operating in
+            and around Austin, Texas, focused on bringing seasonal, thoughtfully composed
+            arrangements to events and everyday life.
+          </p>
+          <p>
+            From full wedding floral design to bringing our mobile flower bar to your next
+            gathering, everything we create is built by hand, composed around the season,
+            and designed to feel genuinely beautiful rather than generic.
+          </p>
+          <p>
+            Follow us on Instagram <a href="https://www.instagram.com/flowerstreetatx/" target="_blank" rel="noopener" style="color:var(--sage-deep);text-decoration:underline;text-underline-offset:3px;">@flowerstreetatx</a>
+            for our latest arrangements and event work.
+          </p>
+          <a href="#book" class="btn btn-outline">Start Planning</a>
+        </div>
+
+        <div class="about-visual">
+          <div class="about-photo-frame">
+            <div class="about-photo-inner" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+              </svg>
+              <p>Add your photo here</p>
+            </div>
+          </div>
+          <div class="about-tag" aria-hidden="true">
+            "Every stem placed with purpose."
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Testimonials ──────────────────────────────────────── -->
+  <section id="testimonials" aria-labelledby="testimonials-heading">
+    <div class="wrapper">
+      <div class="section-header">
+        <p class="eyebrow">Client Love</p>
+        <h2 id="testimonials-heading">What people are saying.</h2>
+      </div>
+
+      <div class="testimonials-grid">
+
+        <blockquote class="testimonial">
+          <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+          <p class="testimonial-quote">
+            "The flower bar at my daughter's bridal shower was the highlight of the entire
+            afternoon. Every guest left with the most beautiful bouquet — and huge smiles."
+          </p>
+          <cite class="testimonial-author">— Bridal Shower Guest, Austin TX</cite>
+        </blockquote>
+
+        <blockquote class="testimonial">
+          <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+          <p class="testimonial-quote">
+            "Our wedding florals were breathtaking. She listened to exactly what we envisioned
+            and brought it to life in a way we couldn't have imagined. Worth every penny."
+          </p>
+          <cite class="testimonial-author">— Wedding Client, Round Rock TX</cite>
+        </blockquote>
+
+        <blockquote class="testimonial">
+          <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+          <p class="testimonial-quote">
+            "I ordered a custom bouquet for my mom's birthday and she cried happy tears.
+            Fresh, seasonal, and absolutely gorgeous. Will order again and again."
+          </p>
+          <cite class="testimonial-author">— Custom Bouquet Customer</cite>
+        </blockquote>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Instagram strip ──────────────────────────────────── -->
+  <section id="instagram" aria-labelledby="insta-heading">
+    <div class="wrapper">
+      <div class="instagram-header">
+        <p class="eyebrow">Follow Along</p>
+        <h3 id="insta-heading">
+          <a href="https://www.instagram.com/flowerstreetatx/" target="_blank" rel="noopener noreferrer">
+            @flowerstreetatx
+          </a>
+        </h3>
+      </div>
+      <div class="instagram-grid" aria-label="Instagram gallery placeholder">
+        <div class="instagram-tile" aria-hidden="true">Recent work</div>
+        <div class="instagram-tile" aria-hidden="true">Recent work</div>
+        <div class="instagram-tile" aria-hidden="true">Recent work</div>
+        <div class="instagram-tile" aria-hidden="true">Recent work</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Booking CTA ───────────────────────────────────────── -->
+  <section id="book" aria-labelledby="book-heading">
+    <div class="wrapper book-content">
+      <p class="eyebrow" style="color:rgba(255,255,255,0.45)">Let's Create Something</p>
+      <h2 id="book-heading">Ready to book<br /><em>your event?</em></h2>
+      <p>
+        Whether you're planning a wedding, a celebration, or just want a beautiful
+        bouquet — reach out and let's make it happen.
+      </p>
+      <div class="book-actions">
+        <a href="https://www.instagram.com/flowerstreetatx/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+          Message on Instagram
+        </a>
+        <a href="mailto:hello@flowerstreetatx.com" class="btn" style="background:rgba(255,255,255,0.15);color:var(--white);">
+          Send an Email
+        </a>
+      </div>
+      <p class="book-note">Austin & Central Texas · Inquiries responded to within 24 hours</p>
+    </div>
+  </section>
+
+  <!-- ── Footer ───────────────────────────────────────────── -->
+  <footer id="footer" role="contentinfo">
+    <div class="wrapper">
+      <div class="footer-inner">
+
+        <div class="footer-brand">
+          <h3>Flower Street <span>ATX</span></h3>
+          <p>Austin's boutique floral studio — bouquets, flower bars, and wedding florals built around your moment.</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/flowerstreetatx/" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+              </svg>
+              @flowerstreetatx
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Wedding Florals</a></li>
+            <li><a href="#flowerbar">Mobile Flower Bar</a></li>
+            <li><a href="#services">Custom Bouquets</a></li>
+            <li><a href="#services">Event Florals</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/flowerstreetatx/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="#book">Book an Event</a></li>
+            <li><a href="mailto:hello@flowerstreetatx.com">Email Us</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2025 Flower Street ATX · Austin, TX</span>
+        <span>Designed by <a href="https://turnkeyweb.org" style="color:rgba(255,255,255,0.45);">Turnkey Web</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── Sticky mobile CTA ─────────────────────────────────── -->
+  <a id="sticky-cta" href="#book" aria-label="Book an event">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+    </svg>
+    Book Your Event
+  </a>
+
+  <script>
+    // Nav scroll state
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    // Close menu on resize
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 768) closeMenu();
+    });
+  </script>
+
+</body>
+</html>
